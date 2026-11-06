@@ -1,15 +1,16 @@
 #ifndef EXPENSE_H
 #define EXPENSE_H
-#include <string>
-#include "Date.h"
-using namespace std;
 
-struct Expense{
-    int SourceID;
-    Date Dateofexpense;
-    int WalletID;
-    string Source_Expense;
-    int Amount;
-    string Description;
+#include "Date.h"
+#include <string>
+
+struct Expense {
+    int transactionId;
+    int categoryId;
+    Date date;
+    int walletId;
+    long long amount;
+    std::string description;
 };
+
 #endif
