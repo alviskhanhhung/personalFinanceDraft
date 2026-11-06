@@ -7,5 +7,8 @@ struct Date{
     int year;
 };
 
+bool isLeapYear(const Date &date);
+
+bool isValidDate(const Date &date);
 
 #endif 
