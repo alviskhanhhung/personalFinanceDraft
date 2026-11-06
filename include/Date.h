@@ -11,4 +11,5 @@ bool isLeapYear(const Date &date);
 
 bool isValidDate(const Date &date);
 
+int CompareDates(const Date &a, const Date &b);
 #endif 

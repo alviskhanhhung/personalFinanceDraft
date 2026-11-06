@@ -21,3 +21,20 @@ bool isValidDate(const Date &date){
     }
     return false;
 }
+
+int CompareDates(const Date &a, const Date &b){
+    // Gia su ca a va b deu la ngay hop le
+    // return 0 -> a = b
+    // return -1 -> a < b
+    // return 1 -> a > b
+    if (a.year < b.year) return -1;
+    if (a.year > b.year) return  1;
+
+    if (a.month < b.month) return -1;
+    if (a.month > b.month) return  1;
+
+    if (a.day < b.day) return -1;
+    if (a.day > b.day) return  1;
+
+    return 0;
+}
