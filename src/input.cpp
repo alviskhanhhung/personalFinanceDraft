@@ -1,4 +1,4 @@
-#include "input.h"
+#include "include/input.h"
 using namespace std;
 
 int InputInt(const string message){
