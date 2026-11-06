@@ -12,4 +12,6 @@ bool isLeapYear(const Date &date);
 bool isValidDate(const Date &date);
 
 int CompareDates(const Date &a, const Date &b);
+
+Date getNextDate(const Date& date);
 #endif 
