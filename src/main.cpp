@@ -14,7 +14,7 @@ int main() {
             case 3:
                 // function for Expense here
                 break;
-            default:
+            default:        
                 return 0;
         }
     }
