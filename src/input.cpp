@@ -7,9 +7,21 @@ int InputInt(const string message){
         cout << message;
         if (cin >> value){
             cin.ignore(numeric_limits<streamsize>::max(), '\n');
+            return value;
         }
         cout << "Invalid Input. Try again\n";
         cin.clear();
         cin.ignore(numeric_limits<streamsize>::max(), '\n');
+    }
+}
+
+int InputIntInRange(const string message, const int Start, const int End){
+    int value;
+    while(true){
+        value = InputInt(message);
+        if (Start <= value && value <= End){
+            return value;
+        }
+        cout << "Please input an integer in range.\n";
     }
 }
