@@ -3,9 +3,12 @@
 #include <string>
 #include <iostream>
 #include <limits>
+#include "include/Date.h"
 using namespace std;
 
 int InputInt(const string message);
 
 int InputIntInRange(const string message, const int Start, const int End);
+
+Date InputDate();
 #endif 
