@@ -1,6 +1,19 @@
 #include "include/input.h"
-
+#include "include/Date.h"
 int main() {
+
+    Date date = InputDate();
+
+    cout << isLeapYear(date) << " " << isValidDate(date) << "\n";
+
+    Date nxt = getNextDate(date);
+    cout << nxt.day << " " << nxt.month << " " << nxt.year << "\n";
+
+    Date date1 = InputDate();
+    cout << isLeapYear(date) << " " << isValidDate(date1) << "\n";
+
+    cout << CompareDates(date, date1) << "\n";
+
     while (true) {
         std::cout<<"1. Wallet\n 2. Income\n 3.Expense\n";
         int choice = InputInt("Your choice: ");

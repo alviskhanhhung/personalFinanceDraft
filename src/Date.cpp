@@ -11,6 +11,9 @@ bool isLeapYear(const Date &date){
 }
 
 bool isValidDate(const Date &date){
+    if (date.day <= 0) return false;
+    if (date.month <= 0 || date.month > 12) return false;
+    if (date.year <= 0) return false;
     if (date.month <= 12 && date.day <= Days_in_month[date.month - 1]){
         return true;
     }
@@ -56,3 +59,4 @@ Date getNextDate(const Date& date){
     
     return NextDate;
 }
+
