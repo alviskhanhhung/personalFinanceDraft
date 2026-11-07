@@ -26,6 +26,13 @@ int InputIntInRange(const string message, const int Start, const int End){
     }
 }
 
+string InputString(const string message){
+    cout << message;
+    string s;
+    getline(cin, s);
+    return s;
+}
+
 Date InputDate(){
     Date date;
     while(true){
