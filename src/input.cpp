@@ -25,3 +25,23 @@ int InputIntInRange(const string message, const int Start, const int End){
         cout << "Please input an integer in range.\n";
     }
 }
+
+string InputString(const string message){
+    cout << message;
+    string s;
+    getline(cin, s);
+    return s;
+}
+
+Date InputDate(){
+    Date date;
+    while(true){
+        date.day = InputInt("Input day: ");
+        date.month = InputInt("Input month: ");
+        date.year = InputInt("Input year: ");
+        if (isValidDate(date)){
+            return date;
+        }
+        cout << "Please input a valid date.\n";
+    }
+}
