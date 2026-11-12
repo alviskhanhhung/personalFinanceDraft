@@ -1,6 +1,19 @@
 #pragma once
 #include <string>
+#include "DynamicArray.h"
 
+struct SubCategory {
+    int id;
+    std::string name;
+};
+
+struct Category {
+    int id;
+    std:: string name;
+
+    DynamicArray<SubCategory> subCategories;
+
+};
 bool addCategory(int categoryId, const std::string& categoryName); 
 //function to add a new category with the given ID and name
 
