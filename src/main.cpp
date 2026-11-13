@@ -1,6 +1,7 @@
 #include "include/input.h"
-
+#include "include/Date.h"
 int main() {
+
     while (true) {
         std::cout<<"1. Wallet\n 2. Income\n 3.Expense\n";
         int choice = InputInt("Your choice: ");
