@@ -13,4 +13,6 @@ int InputIntInRange(const string message, const int Start, const int End);
 string InputString(const string message);
 
 Date InputDate();
+
+long long InputPositiveAmount(const string message);
 #endif 

@@ -58,8 +58,8 @@ public:
         return data[id];
     }
 
-    const T& getSize() const {
-        return size;
+    const int getSize() const {
+        return (int)size;
     }
 };
 

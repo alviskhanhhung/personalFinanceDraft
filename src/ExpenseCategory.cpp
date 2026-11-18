@@ -1,67 +1,43 @@
-#include "include/Category.h"
-
-
-template <typename T>
-static int findListIdx(int idx, DynamicArray<T>& list) {
+#include "include/ExpenseCategory.h"
+#include "include/DynamicArray.h"
+static int findExpenseCategoryPos(const DynamicArray<ExpenseCategory>& list, int id) {
     for (int i = 0; i < list.getSize(); i++) {
-        if (list.getData(i).idx == idx) {
-            return i;
-        }
+        if (list.getData(i).id == id) return i;
     }
     return -1;
 }
 
-template <typename T>
-static int getListIdxByName(const std::string& categoryName, DynamicArray<T>& list) {
-    for (int i = 0; i < list.getSize(); i++) {
-        if (list.getData(i).name == categoryName) {
-            return i;
-        }
-    }
-    return -1;
-}
 
-template <typename T>
-bool addItemToList(DynamicArray<T>& list, int idx, std::string name) {
-    if (idx <= 0 || (findListIdx(idx, list) != -1)) {
+bool addExpenseCategory(DynamicArray<ExpenseCategory>& categories, int id, const std::string& name) {
+    if (id <= 0 || findExpenseCategoryPos(categories, id) != -1) {
         return false;
-    } 
-    T newItem{idx, name};
-    list.push_back(newItem);
+    }
+    categories.push_back(ExpenseCategory{id, name});
     return true;
 }
 
-bool addCategory(DynamicArray<Category>& categories, int categoryIdx, const std::string& categoryName) {
-    return addItemToList(categories, categoryIdx, categoryName);
-}
-
-bool addSubCategory(DynamicArray<Category>& categories, int categoryIdx, int subCategoryIdx, const std::string& subCategoryName) {
-    int catIdx = findListIdx(categoryIdx, categories);
-    if (catIdx == -1) return false;
-    return addItemToList(categories.getData(catIdx).subCategories, subCategoryIdx, subCategoryName);
-}
-
-bool removeCategory(DynamicArray<Category>& categories, int categoryIdx) {
-    int catIdx = findListIdx(categoryIdx, categories);
-    if (catIdx == -1) {
-        return false;
-    }
-    categories.deleteID(catIdx);
+bool removeExpenseCategory(DynamicArray<ExpenseCategory>& categories, int id) {
+    int pos = findExpenseCategoryPos(categories, id);
+    if (pos == -1) return false;
+    categories.deleteID(pos);
     return true;
 }
 
-bool removeSubCategory(DynamicArray<Category>& categories, int categoryIdx, int subCategoryIdx) {
-    int catIdx = findListIdx(categoryIdx, categories);
-    if (catIdx == -1) {
-        return false;
-    }
-    DynamicArray<SubCategory> subs = categories.getData(categoryIdx).subCategories;
-    int subIdx = findListIdx(subCategoryIdx, subs);
-    if (subIdx == -1) {
-        return false;
-    }
-    subs.deleteID(subIdx);
+bool editExpenseCategory(DynamicArray<ExpenseCategory>& categories, int id, const std::string& newName) {
+    int pos = findExpenseCategoryPos(categories, id);
+    if (pos == -1) return false;
+    categories.getData(pos).name = newName;
     return true;
+}
+
+bool exitsExpenseCategory(const DynamicArray<ExpenseCategory>& categories, int id) {
+    return findExpenseCategoryPos(categories, id) != -1;
+}
+
+std::string getExpenseCategoryName(const DynamicArray<ExpenseCategory>& categories, int id) {
+    int pos = findExpenseCategoryPos(categories, id);
+    if (pos == -1) return "";
+    return categories.getData(pos).name;
 }
 
 
