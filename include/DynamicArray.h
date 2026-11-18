@@ -45,6 +45,14 @@ public:
         data[size] = value;
         size++;
     }
+    void deleteID(int id){
+        if (id < 0 || id >= size) return;
+
+        for (int i = id; i < size - 1; i++){
+            data[i] = data[i + 1];
+        }
+        size--;
+    }
 };
 
 
