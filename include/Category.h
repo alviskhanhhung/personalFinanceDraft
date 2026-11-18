@@ -3,23 +3,23 @@
 #include "DynamicArray.h"
 
 struct SubCategory {
-    int id;
+    int idx;
     std::string name;
 };
 
 struct Category {
-    int id;
+    int idx;
     std:: string name;
     DynamicArray<SubCategory> subCategories;
 };
-bool addCategory(int categoryId, const std::string& categoryName); 
+bool addCategory(DynamicArray<Category>& categories, int categoryIdx, const std::string& categoryName); 
 //function to add a new category with the given ID and name
 
-bool addSubCategory(int categoryId, int subCategoryId, const std::string& subCategoryName);
+bool addSubCategory(DynamicArray<Category>& categories, int categoryIdx, int subCategoryIdx, const std::string& subCategoryName);
 //function to add a new subcategory with the given ID and name
 
-bool removeCategory(int categoryId);
+bool removeCategory(DynamicArray<Category>& categories, int categoryIdx);
 //function to remove a category with the given ID
 
-bool removeSubCategory(int categoryId, int subCategoryId);
+bool removeSubCategory(DynamicArray<Category>& categories, int categoryIdx, int subCategoryIdx);
 //function to remove a subcategory with the given ID

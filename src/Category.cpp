@@ -1,53 +1,68 @@
 #include "include/Category.h"
 
-static DynamicArray<Category> categories;
 
-static int findCategoryIndex(int categoryId) {
-    for (int i = 0; i < categories.getSize(); i++) {
-        if (categories.getData(i).id == categoryId) {
+template <typename T>
+static int findListIdx(int idx, DynamicArray<T>& list) {
+    for (int i = 0; i < list.getSize(); i++) {
+        if (list.getData(i).idx == idx) {
             return i;
         }
     }
     return -1;
 }
 
-static int findSubcategoryIndex(int subCategoryId, int categoryId) {
-    DynamicArray<SubCategory>& subs = categories.getData(categoryId).subCategories;
-    for (int i = 0; i < subs.getSize(); i++) {
-        if (subs.getData(i).id == subCategoryId) {
+template <typename T>
+static int getListIdxByName(const std::string& categoryName, DynamicArray<T>& list) {
+    for (int i = 0; i < list.getSize(); i++) {
+        if (list.getData(i).name == categoryName) {
             return i;
         }
     }
     return -1;
 }
 
-bool addCategory(int categoryId, const std::string& categoryName) {
-    if (categoryId <= 0 || findCategoryIndex(categoryId) != -1) {
-        return false; //duplicated ID
-    }
-
-    Category newCat{categoryId, categoryName};
-    categories.push_back(newCat);
+template <typename T>
+bool addItemToList(DynamicArray<T>& list, int idx, std::string name) {
+    if (idx <= 0 || (findListIdx(idx, list) != -1)) {
+        return false;
+    } 
+    T newItem{idx, name};
+    list.push_back(newItem);
     return true;
 }
 
-bool removeCategory(int categoryId) {
-    int idx = findCategoryIndex(categoryId);
-    if (idx != -1) {
-        return false; //ID not found
-    }
-    //need a dynamic array remove element function here, will be added after Dynamic Array is finished.
+bool addCategory(DynamicArray<Category>& categories, int categoryIdx, const std::string& categoryName) {
+    return addItemToList(categories, categoryIdx, categoryName);
 }
 
-bool addSubCategory(int categoryId, int subCategoryId, const std::string& subCategoryName) {
-    int catId = findCategoryIndex(categoryId);
-    if (catId != -1) {
-        return false; //could not find the category to add a subcategory
+bool addSubCategory(DynamicArray<Category>& categories, int categoryIdx, int subCategoryIdx, const std::string& subCategoryName) {
+    int catIdx = findListIdx(categoryIdx, categories);
+    if (catIdx == -1) return false;
+    return addItemToList(categories.getData(catIdx).subCategories, subCategoryIdx, subCategoryName);
+}
+
+bool removeCategory(DynamicArray<Category>& categories, int categoryIdx) {
+    int catIdx = findListIdx(categoryIdx, categories);
+    if (catIdx == -1) {
+        return false;
     }
-    if (subCategoryId <= 0 || findSubcategoryIndex(subCategoryId, catId)) {
-        return false; //duplicate or invalid id
-    }
-    SubCategory newSub{subCategoryId, subCategoryName};
-    categories.getData(catId).subCategories.push_back(newSub);
+    categories.deleteID(catIdx);
     return true;
 }
+
+bool removeSubCategory(DynamicArray<Category>& categories, int categoryIdx, int subCategoryIdx) {
+    int catIdx = findListIdx(categoryIdx, categories);
+    if (catIdx == -1) {
+        return false;
+    }
+    DynamicArray<SubCategory> subs = categories.getData(categoryIdx).subCategories;
+    int subIdx = findListIdx(subCategoryIdx, subs);
+    if (subIdx == -1) {
+        return false;
+    }
+    subs.deleteID(subIdx);
+    return true;
+}
+
+
+
