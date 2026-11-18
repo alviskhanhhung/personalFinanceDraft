@@ -1,0 +1,14 @@
+#pragma once
+#include <string>
+#include "DynamicArray.h"
+
+struct ExpenseCategory {
+    int id;
+    std::string name;
+};
+
+bool addExpenseCategory(DynamicArray<ExpenseCategory>& categories, int id, const std::string& name);
+// add a new expense category with the given ID and name
+
+bool removeExpenseCategory(DynamicArray<ExpenseCategory>& categories, int id);
+// remove the expense category with the given ID
