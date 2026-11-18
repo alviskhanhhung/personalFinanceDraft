@@ -3,7 +3,8 @@
 
 #include "Date.h"
 #include <string>
-
+#include <DynamicArray.h>
+#include <ExpenseCategory.h>
 struct Expense {
     int transactionId;
     int categoryId;
@@ -13,5 +14,9 @@ struct Expense {
     std::string description;
 };
 
-bool inputExpense(Expense& expense);
+int getNextExpenseId(const DynamicArray<Expense>& expenses);
+bool addExpense(DynamicArray<Expense>& expenses, const DynamicArray<ExpenseCategory>& categories, Expense e);
+bool editExpense(DynamicArray<Expense>& expenses, const DynamicArray<ExpenseCategory>& categories, const Expense& updated);
+bool removeExpense(DynamicArray<Expense>& expenses, int transactionId);
+
 #endif
