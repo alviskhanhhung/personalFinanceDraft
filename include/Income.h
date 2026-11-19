@@ -3,7 +3,8 @@
 
 #include "Date.h"
 #include <string>
-
+#include <DynamicArray.h>
+#include <IncomeSource.h>
 struct Income {
     int transactionId;
     int sourceId;
@@ -13,21 +14,8 @@ struct Income {
     std::string description;
 };
 
-bool isValidTransactionId(int transactionId);
-bool inputTransactionId(int& transactionId);
-
-bool isValidSourceId(int sourceId);
-bool inputSourceId(int& sourceId);
-
-bool inputDate(const Date& date);
-
-bool isValidwalletId(int walletId);
-bool inputwalletId(int& walletId);
-
-bool isValidAmount(int amount);
-bool inputAmount(int& amount);
-
-bool inputDescription(std::string& description);
-
-bool inputIncome(Income& income);
+int getNextIncomeId(const DynamicArray<Income>& incomes);
+bool addIncome(DynamicArray<Income>& incomes, const DynamicArray<IncomeSource>& sources, Income i);
+bool editIncome(DynamicArray<Income>& incomes, const DynamicArray<IncomeSource>& sources, const Income& updated);
+bool removeIncome(DynamicArray<Income>& incomes, int transactionId);
 #endif
