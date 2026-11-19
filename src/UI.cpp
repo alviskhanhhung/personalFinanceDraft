@@ -26,11 +26,24 @@ void drawRow_Center(const int cols, const std::string s){
     std::cout << Border[3];
     std::cout << '\n';
 }
-
+void drawRow(const int cols, const std::string Left, const std::string Right){
+    std::cout << Border[3];
+    std::cout << Left;
+    int x = cols - 2 - (int)Left.size() + (int)Right.size();
+    for (int i = 0; i < x; i++) std::cout << " ";
+    std::cout << Right;
+    std::cout << Border[3];
+    std::cout << '\n';
+}
 void MainScreen(){
-    const int cols = 50, rows = 10;
-
+    const int cols = 50;
     drawLine(cols);
     drawRow_Center(cols, "PERSONAL FINANCE MANAGER");
+    drawLine(cols);
+    drawRow_Center(cols, "MAIN MENU");
+    drawRow(cols, " [1] Wallet", "");
+    drawRow(cols, " [2] Income", "");
+    drawRow(cols, " [3] Expense", "");
+    drawRow(cols, " [0] Exit", "");
     drawLine(cols);
 }   
