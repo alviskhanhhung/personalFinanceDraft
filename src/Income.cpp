@@ -3,15 +3,28 @@
 #include <iostream>
 #include <include/input.h>
 
-static Income inputIncome(const DynamicArray<IncomeSource>& sources) {
-    Income i;
-    i.transactionId = InputInt("Enter transaction ID: ");
+Income inputIncome(const DynamicArray<IncomeSource>& sources) {
+    Income i{};
     i.sourceId = InputInt("Enter source ID: ");
     i.date = InputDate();
     i.walletId = InputInt("Enter wallet ID: ");
     i.amount = InputPositiveAmount("Enter amount: ");
     i.description = InputString("Enter description: ");
     return i;
+}
+
+static int findIncomePos(const DynamicArray<Income>& list, int transactionId) {
+    for (int i = 0; i < list.getSize(); i++) {
+        if (list.getData(i).transactionId == transactionId) return i;
+    }
+    return -1;
+}
+
+static bool isValidIncome(const Income& i, const DynamicArray<IncomeSource>& sources) {
+    return existsIncomeSource(sources, i.sourceId)
+        && i.amount > 0
+        && isValidDate(i.date)
+        && i.walletId > 0;
 }
 
 int getNextIncomeId(const DynamicArray<Income>& incomes) {

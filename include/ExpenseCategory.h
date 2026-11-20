@@ -16,7 +16,7 @@ bool removeExpenseCategory(DynamicArray<ExpenseCategory>& categories, int id);
 bool editExpenseCategory(DynamicArray<ExpenseCategory>& categories, int id, const std::string& newName);
 // edit the name of the expense category with the given ID
 
-bool exitsExpenseCategory(const DynamicArray<ExpenseCategory>& categories, int id);
+bool existsExpenseCategory(const DynamicArray<ExpenseCategory>& categories, int id);
 //check whether the expense category with the given ID exists
 
 std::string getExpenseCategoryName(const DynamicArray<ExpenseCategory>& categories, int id);

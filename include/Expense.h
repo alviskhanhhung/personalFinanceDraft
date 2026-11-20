@@ -10,7 +10,7 @@ struct Expense {
     int categoryId;
     Date date;
     int walletId;
-    int amount;
+    long long amount;
     std::string description;
 };
 

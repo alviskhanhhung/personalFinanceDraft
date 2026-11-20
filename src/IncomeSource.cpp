@@ -1,5 +1,7 @@
 #include "include/IncomeSource.h"
 #include "include/DynamicArray.h"
+
+
 static int findIncomeSourcePos(const DynamicArray<IncomeSource>& list, int id) {
     for (int i = 0; i < list.getSize(); i++) {
         if (list.getData(i).id == id) return i;
@@ -29,7 +31,7 @@ bool editIncomeSource(DynamicArray<IncomeSource>& sources, int id, const std::st
     return true;
 }
 
-bool exitsIncomeSource(const DynamicArray<IncomeSource>& sources, int id) {
+bool existsIncomeSource(const DynamicArray<IncomeSource>& sources, int id) {
     return findIncomeSourcePos(sources, id) != -1;
 }
 

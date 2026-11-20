@@ -46,25 +46,16 @@ Date InputDate(){
     }
 }
 
-bool InputPositiveAmount(int& amount){
-    cout << "Input amount: ";
+long long InputPositiveAmount(const string& message){
     while(true){
-        if (!(cin >> amount)){
-            if (cin.eof()){
-                cout << "Input ended.\n";
-                return false;
-            }
-            cout << "Invalid input. Please enter a positive integer: ";
-            cin.clear();
+        long long value;
+        cout << message;
+        if (cin >> value && value > 0){
             cin.ignore(numeric_limits<streamsize>::max(), '\n');
-            continue;
+            return value;
         }
-        if (amount <= 0){
-            cout << "Invalid amount. Please enter a positive integer: ";
-            cin.ignore(numeric_limits<streamsize>::max(), '\n');
-            continue;
-        }
+        cout << "Please enter a positive number.\n";
+        cin.clear();
         cin.ignore(numeric_limits<streamsize>::max(), '\n');
-        return true;
     }
 }

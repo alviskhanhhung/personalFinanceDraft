@@ -1,11 +1,11 @@
 #include <include/Expense.h>
 #include <include/Date.h>
 #include <include/input.h>
+#include <include/ExpenseCategory.h>
 #include <iostream>
 
-static Expense inputExpense(const DynamicArray<ExpenseCategory>& category){
-    Expense e;
-    e.transactionId = InputInt("Enter transaction ID: ");
+Expense inputExpense(const DynamicArray<ExpenseCategory>& category){
+    Expense e{};
     e.categoryId = InputInt("Enter category ID: ");
     e.date = InputDate();
     e.walletId = InputInt("Enter wallet ID: ");
@@ -13,7 +13,19 @@ static Expense inputExpense(const DynamicArray<ExpenseCategory>& category){
     e.description = InputString("Enter description: ");
     return e;
 }
+static int findExpensePos(const DynamicArray<Expense>& list, int transactionId) {
+    for (int i = 0; i < list.getSize(); i++) {
+        if (list.getData(i).transactionId == transactionId) return i;
+    }
+    return -1;
+}
 
+static bool isValidExpense(const Expense& e, const DynamicArray<ExpenseCategory>& categories) {
+    return existsExpenseCategory(categories, e.categoryId)
+        && e.amount > 0
+        && isValidDate(e.date)
+        && e.walletId > 0;
+}
 int getNextExpenseId(const DynamicArray<Expense>& expenses) {
     int maxId = 0;
     for (int i = 0; i < expenses.getSize(); i++) {
@@ -25,6 +37,7 @@ int getNextExpenseId(const DynamicArray<Expense>& expenses) {
 }
 
 bool addExpense(DynamicArray<Expense>& expenses, const DynamicArray<ExpenseCategory>& categories, Expense e) {
+    e = inputExpense(categories);
     // Check if the category ID exists
     bool categoryExists = false;
     for (int i = 0; i < categories.getSize(); i++) {

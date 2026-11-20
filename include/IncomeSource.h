@@ -16,7 +16,7 @@ bool removeIncomeSource(DynamicArray<IncomeSource>& sources, int id);
 bool editIncomeSource(DynamicArray<IncomeSource>& sources, int id, const std::string& newName);
 // edit the name of the income source with the given ID
 
-bool exitsIncomeSource(const DynamicArray<IncomeSource>& sources, int id);
+bool existsIncomeSource(const DynamicArray<IncomeSource>& sources, int id);
 //check whether the income source with the given ID exists
 
 std::string getIncomeSourceName(const DynamicArray<IncomeSource>& sources, int id);

@@ -1,12 +1,12 @@
 #include "include/ExpenseCategory.h"
 #include "include/DynamicArray.h"
+
 static int findExpenseCategoryPos(const DynamicArray<ExpenseCategory>& list, int id) {
     for (int i = 0; i < list.getSize(); i++) {
         if (list.getData(i).id == id) return i;
     }
     return -1;
 }
-
 
 bool addExpenseCategory(DynamicArray<ExpenseCategory>& categories, int id, const std::string& name) {
     if (id <= 0 || findExpenseCategoryPos(categories, id) != -1) {
@@ -30,7 +30,7 @@ bool editExpenseCategory(DynamicArray<ExpenseCategory>& categories, int id, cons
     return true;
 }
 
-bool exitsExpenseCategory(const DynamicArray<ExpenseCategory>& categories, int id) {
+bool existsExpenseCategory(const DynamicArray<ExpenseCategory>& categories, int id) {
     return findExpenseCategoryPos(categories, id) != -1;
 }
 
