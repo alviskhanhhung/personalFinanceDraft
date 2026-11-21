@@ -1,7 +1,9 @@
 #include "include/UI.h"
 #include <iostream>
 #include <string>
-
+#include "include/wallet.h"
+#include <thread>
+#include <chrono>
 //                          0    1    2    3    4    5    6    7
 //  const char Border[] = {'+', '+', '=', '|', '+', '+', '+', '+'};
 //  const char* Border[]= {"╔", "╗", "═", "║", "╚", "╝", "╠", "╣"};
@@ -9,6 +11,11 @@
 
 void ClearScreen(){
     std::cout << "\033[2J\033[H";
+}
+
+void sleepMs(int milliseconds) {
+    std::cout << std::flush; 
+    std::this_thread::sleep_for(std::chrono::milliseconds(milliseconds));
 }
 
 void drawLine(const int cols, int l, int r, bool ok = false){
@@ -20,7 +27,7 @@ void drawLine(const int cols, int l, int r, bool ok = false){
     std::cout << Border[r];
     std::cout << '\n';
 }
-void drawRow_Center(const int cols, const std::string s, const std::string color = Color::RESET){
+void drawRow_Center(const int cols, const std::string s, const std::string color = Color::RESET, bool ok = false){
     std::cout << Border[3];
     int x = (cols - 2 - (int)s.size()) / 2;
     int y = cols - 2 - (int)s.size() - x;
@@ -28,7 +35,7 @@ void drawRow_Center(const int cols, const std::string s, const std::string color
     std::cout << color << s << Color::RESET;
     for (int i = 0; i < y; i++) std::cout << " ";
     std::cout << Border[3];
-    std::cout << '\n';
+    if (!ok) std::cout << '\n';
 }
 void drawRow(const int cols, const std::string Left, const std::string Right,
 const std::string leftColor = Color::RESET, const std::string rightColor = Color::RESET, bool ok = true){
@@ -53,11 +60,6 @@ std::string formatMoney(long long x){
     money += " VND";
     return money;
 }
-struct WalletVal{
-    int ID;
-    std::string name;
-    long long money;
-};
 void Board(const int cols, const int cols_size[], const std::string cols_name[], 
 const int rows, const std::string* const data[], const int pos[]){
     std::cout << Border[3];
@@ -94,47 +96,7 @@ const int rows, const std::string* const data[], const int pos[]){
     std::cout << Border[3];
     std::cout << '\n';
 }
-void MainScreen(){
-    const int num_Wallet = 5;
-    const WalletVal Wallet[] = {
-        {123, "Vietcombank", 134390000},
-        {432, "BIDV", 1203}, 
-        {547, "Momo", 2000120},
-        {123, "Vietcombank", 134390000},
-        {432, "BIDV", 1203}, 
-        {547, "Momo", 2000120},
-        {123, "Vietcombank", 134390000},
-        {432, "BIDV", 1203}, 
-        {547, "Momo", 2000120},
-        {123, "Vietcombank", 134390000},
-        {432, "BIDV", 1203}, 
-        {547, "Momo", 2000120},
-        {123, "Vietcombank", 134390000},
-        {432, "BIDV", 1203}, 
-        {547, "Momo", 2000120},
-        {123, "Vietcombank", 134390000},
-        {432, "BIDV", 1203}, 
-        {547, "Momo", 2000120},
-        {123, "Vietcombank", 134390000},
-        {432, "BIDV", 1203}
-    };
-
-
-    const int cols = 61;
-    drawLine(cols, 0, 1); // -------
-    
-    drawRow_Center(cols, "PERSONAL FINANCE MANAGER", Color::B_CYAN + Color::BOLD);
-    
-    drawLine(cols, 6, 7); // -------
-    
-    int money = 13900000;
-    drawRow(cols, "TOTAL BALANCE:", formatMoney(money) + " ", Color::RESET, Color::B_GREEN);
-    drawRow(cols, "Wallets:", std::to_string(num_Wallet) + " ", Color::RESET, Color::RESET);
-    
-    drawLine(cols, 6, 7, 1); // -------
-
-    drawRow_Center(cols, "WALLET BALANCES", Color::BLUE + Color::BOLD);
-    
+void Wallet_Board(const WalletVal Wallet[], const int num_Wallet, const int cols){
     const int cols_board = 3;
     const int cols_size[] = {12, 20, cols - 2 - cols_size[0] - cols_size[1]};
     const int rows = num_Wallet;
@@ -158,14 +120,36 @@ void MainScreen(){
     const std::string* data[] = {ID_col, Name_col, Money_col};
     const int pos[] = {0, 0, 1};
     Board(cols_board, cols_size, cols_name, rows, data, pos);
+}
+void MainScreen(const WalletVal Wallet[], const int num_Wallet){
+
+    const int cols = 61;
+    drawLine(cols, 0, 1); // -------
+    
+    drawRow_Center(cols, "PERSONAL FINANCE MANAGER", Color::B_CYAN + Color::BOLD);
+    
+    drawLine(cols, 6, 7); // -------
+    
+    int money = 13900000;
+    drawRow(cols, "TOTAL BALANCE:", formatMoney(money) + " ", Color::RESET, Color::B_GREEN);
+    drawRow(cols, "Wallets:", std::to_string(num_Wallet) + " ", Color::RESET, Color::RESET);
+    
+    drawLine(cols, 6, 7, 1); // -------
+
+    drawRow_Center(cols, "WALLET BALANCES", Color::BLUE + Color::BOLD);
+    
+    Wallet_Board(Wallet, num_Wallet, cols);
 
     drawLine(cols, 6, 7, 1); // -------
 
     drawRow_Center(cols, "NAVIGATION MENU", Color::YELLOW + Color::BOLD);        
     
-    drawRow(cols, "[1] Wallet", "");
-    drawRow(cols, "[2] Income", "");
-    drawRow(cols, "[3] Expense", ""); 
+    drawRow(cols, "[1] Wallet", "Manage accounts & transfers", Color::RESET, Color::GRAY + Color::ITALIC);
+    drawRow(cols, "[2] Income", "Record & view cash inflows", Color::RESET, Color::GRAY + Color::ITALIC);
+    drawRow(cols, "[3] Expense", "Record & view cash outflows", Color::RESET, Color::GRAY + Color::ITALIC); 
+    drawRow(cols, "[4] Categories", "Manage sources & expense tags", Color::RESET, Color::GRAY + Color::ITALIC); 
+    drawRow(cols, "[5] Statistics", "Cashflow & spending reports", Color::RESET, Color::GRAY + Color::ITALIC); 
+
 
     drawLine(cols, 6, 7, 1); // --------
 
@@ -174,3 +158,70 @@ void MainScreen(){
     drawLine(cols, 4, 5); // --------
 }   
 
+void WalletManagmentScreen(const WalletVal Wallet[], const int num_Wallet){
+    const int cols = 61;
+    drawLine(cols, 0, 1); // -------
+    
+    drawRow_Center(cols, "WALLET MANAGMENT", Color::B_CYAN + Color::BOLD);
+    
+    drawLine(cols, 6, 7); // -------
+    
+    int money = 0;
+    for (int i = 0; i < num_Wallet; i++) money += Wallet[i].money;
+    drawRow(cols, "TOTAL BALANCE:", formatMoney(money) + " ", Color::RESET, Color::B_GREEN);
+    drawRow(cols, "Wallets:", std::to_string(num_Wallet) + " ", Color::RESET, Color::RESET);
+    
+    drawLine(cols, 6, 7, 1); // -------
+
+    drawRow_Center(cols, "WALLET BALANCES", Color::BLUE + Color::BOLD);
+    
+    Wallet_Board(Wallet, num_Wallet, cols);
+
+    drawLine(cols, 6, 7, 1); // -------
+
+    drawRow_Center(cols, "WALLET ACTIONS", Color::B_YELLOW + Color::BOLD);
+
+    drawRow(cols, "[1] Add new wallet", "Create a new wallet", Color::RESET, Color::GRAY + Color::ITALIC);
+    drawRow(cols, "[2] Delete wallet", "Remove a wallet", Color::RESET, Color::GRAY + Color::ITALIC);
+    drawRow(cols, "[3] Edit wallet", "Rename or edit info", Color::RESET, Color::GRAY + Color::ITALIC); 
+
+    drawLine(cols, 6, 7, 1); // -------
+
+    drawRow(cols, "[0] Back", "Return to main menu", Color::RESET, Color::GRAY + Color::ITALIC);
+
+    drawLine(cols, 4, 5); // --------
+
+}
+
+void ExitScreen(){
+    int Times = 5;
+    const int cols = 61, rows = 21;
+    std::cout << "\033[?25l";
+    drawLine(cols, 0, 1); // -------
+    for (int i = 1; i <= rows / 2; i++) drawRow(cols, "", "");
+
+    drawRow_Center(cols, "Exiting");
+
+    for (int i = 1; i <= rows / 2; i++) drawRow(cols, "", "");
+    drawLine(cols, 4, 5); // --------
+    while(Times--){
+        int timeMs = 200;
+        
+        std::cout << "\033[" << rows / 2 + 2 << ";1H";
+        drawRow_Center(cols, "Exiting", Color::RESET, 1);
+        sleepMs(timeMs);
+
+        std::cout << "\033[" << rows / 2 + 2 << ";1H";
+        drawRow_Center(cols, "Exiting.", Color::RESET, 1);
+        sleepMs(timeMs);
+
+        std::cout << "\033[" << rows / 2 + 2 << ";1H";
+        drawRow_Center(cols, "Exiting..", Color::RESET, 1);
+        sleepMs(timeMs);
+
+        std::cout << "\033[" << rows / 2 + 2 << ";1H";
+        drawRow_Center(cols, "Exiting...", Color::RESET, 1);
+        sleepMs(timeMs);
+    }
+    std::cout << "\033[?25h";
+}

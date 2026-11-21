@@ -7,6 +7,8 @@ namespace Color {
     const std::string RESET     = "\033[0m";
     const std::string BOLD      = "\033[1m";
     const std::string UNDERLINE = "\033[4m";
+    const std::string DIM       = "\033[2m";
+    const std::string ITALIC    = "\033[3m";   //  in nghiêng
 
     const std::string RED       = "\033[31m";
     const std::string GREEN     = "\033[32m";
