@@ -53,6 +53,14 @@ public:
         }
         size--;
     }
+
+    const T& getData(int id) const {
+        return data[id];
+    }
+
+    const int getSize() const {
+        return (int)size;
+    }
 };
 
 

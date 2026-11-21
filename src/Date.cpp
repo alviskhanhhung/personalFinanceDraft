@@ -1,5 +1,5 @@
 #include "include/Date.h"
-
+#include <ctime>
 
 const int Days_in_month[] = {31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31};
 
@@ -58,5 +58,19 @@ Date getNextDate(const Date& date){
     } else NextDate.day++;
     
     return NextDate;
+}
+
+
+int getDaysInMonth(int month, int year){
+    if (month == 2 && isLeapYear(Date{1, month, year})){
+        return 29;
+    }
+    return Days_in_month[month - 1];
+}
+
+Date getToday(){
+    std::time_t t = std::time(0);
+    std::tm* now = std::localtime(&t);
+    return Date{now->tm_mday, now->tm_mon + 1, now->tm_year + 1900};
 }
 
