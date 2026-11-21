@@ -15,4 +15,6 @@ int CompareDates(const Date &a, const Date &b);
 
 Date getNextDate(const Date& date);
 
+int getDaysInMonth(int month, int year);
+Date getToday();
 #endif 

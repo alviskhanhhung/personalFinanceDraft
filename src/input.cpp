@@ -45,3 +45,17 @@ Date InputDate(){
         cout << "Please input a valid date.\n";
     }
 }
+
+long long InputPositiveAmount(const string& message){
+    while(true){
+        long long value;
+        cout << message;
+        if (cin >> value && value > 0){
+            cin.ignore(numeric_limits<streamsize>::max(), '\n');
+            return value;
+        }
+        cout << "Please enter a positive number.\n";
+        cin.clear();
+        cin.ignore(numeric_limits<streamsize>::max(), '\n');
+    }
+}
