@@ -46,7 +46,7 @@ Date InputDate(){
     }
 }
 
-long long InputPositiveAmount(const string& message){
+long long InputPositiveAmount(const string message){
     while(true){
         long long value;
         cout << message;

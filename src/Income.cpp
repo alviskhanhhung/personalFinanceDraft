@@ -1,7 +1,7 @@
-#include <include/Income.h>
-#include <include/Date.h>
+#include "include/Income.h"
+#include "include/Date.h"
 #include <iostream>
-#include <include/input.h>
+#include "include/input.h"
 
 Income inputIncome(const DynamicArray<IncomeSource>& sources) {
     Income i{};
@@ -37,8 +37,7 @@ int getNextIncomeId(const DynamicArray<Income>& incomes) {
     return maxId + 1;
 }
 
-bool addIncome(DynamicArray<Income>& incomes, const DynamicArray<IncomeSource>& sources) {
-    Income i = inputIncome(sources);
+bool addIncome(DynamicArray<Income>& incomes, const DynamicArray<IncomeSource>& sources, Income i) {
     // Check if the source ID exists
     bool sourceExists = false;
     for (int j = 0; j < sources.getSize(); j++) {

@@ -1,6 +1,6 @@
 #pragma once
 #include <string>
-#include "DynamicArray.h"
+#include "include/DynamicArray.h"
 
 struct ExpenseCategory {
     int id;

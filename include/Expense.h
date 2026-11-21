@@ -1,10 +1,10 @@
 #ifndef EXPENSE_H
 #define EXPENSE_H
 
-#include "Date.h"
+#include "include/Date.h"
 #include <string>
-#include <DynamicArray.h>
-#include <ExpenseCategory.h>
+#include "include/DynamicArray.h"
+#include "include/ExpenseCategory.h"
 struct Expense {
     int transactionId;
     int categoryId;
