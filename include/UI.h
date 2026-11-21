@@ -3,12 +3,13 @@
 // #include <windows.h>
 #include "include/Color.h"
 #include "include/wallet.h"
+#include "include/Unicode.h"
 void ClearScreen();
 
 
-void MainScreen(const WalletVal Wallet[], const int num_Wallet);
+void MainScreen(DynamicArray <Wallet> &wallets);
 
-void WalletManagmentScreen(const WalletVal Wallet[], const int num_Wallet);
+void WalletManagmentScreen(DynamicArray <Wallet> &wallets);
 
 void ExitScreen();
 #endif

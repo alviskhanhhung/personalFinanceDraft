@@ -96,33 +96,34 @@ const int rows, const std::string* const data[], const int pos[]){
     std::cout << Border[3];
     std::cout << '\n';
 }
-void Wallet_Board(const WalletVal Wallet[], const int num_Wallet, const int cols){
+void Wallet_Board(DynamicArray <Wallet> &wallets, const int cols){
+    const int num_Wallet = wallets.getSize();
     const int cols_board = 3;
     const int cols_size[] = {12, 20, cols - 2 - cols_size[0] - cols_size[1]};
     const int rows = num_Wallet;
 
     std::string ID_col[rows], Name_col[rows], Money_col[rows];
     for (int i = 0; i < num_Wallet; i++){
-        ID_col[i] = std::to_string(Wallet[i].ID);
+        ID_col[i] = std::to_string(wallets.getData(i).ID);
     }
     for (int i = 0; i < num_Wallet; i++){
         std::string Wallet_name = "";
-        if (Wallet[i].name.size() > cols_size[1] - 3){
-            for (int j = 0; j < cols_size[1] - 5; j++) Wallet_name += Wallet[i].name[j];
+        if (wallets.getData(i).name.size() > cols_size[1] - 3){
+            for (int j = 0; j < cols_size[1] - 5; j++) Wallet_name += wallets.getData(i).name[j];
             Wallet_name += "..";
-        } else Wallet_name += Wallet[i].name;
+        } else Wallet_name += wallets.getData(i).name;
         Name_col[i] = Wallet_name;
     }
     for (int i = 0; i < num_Wallet; i++){
-        Money_col[i] = formatMoney(Wallet[i].money);
+        Money_col[i] = formatMoney(wallets.getData(i).balance);
     }
     std::string cols_name[] = {" ID ", " NAME ", " BALANCE "};
     const std::string* data[] = {ID_col, Name_col, Money_col};
     const int pos[] = {0, 0, 1};
     Board(cols_board, cols_size, cols_name, rows, data, pos);
 }
-void MainScreen(const WalletVal Wallet[], const int num_Wallet){
-
+void MainScreen(DynamicArray <Wallet> &wallets){
+    const int num_Wallet = wallets.getSize();
     const int cols = 61;
     drawLine(cols, 0, 1); // -------
     
@@ -138,7 +139,7 @@ void MainScreen(const WalletVal Wallet[], const int num_Wallet){
 
     drawRow_Center(cols, "WALLET BALANCES", Color::BLUE + Color::BOLD);
     
-    Wallet_Board(Wallet, num_Wallet, cols);
+    Wallet_Board(wallets, cols);
 
     drawLine(cols, 6, 7, 1); // -------
 
@@ -158,7 +159,8 @@ void MainScreen(const WalletVal Wallet[], const int num_Wallet){
     drawLine(cols, 4, 5); // --------
 }   
 
-void WalletManagmentScreen(const WalletVal Wallet[], const int num_Wallet){
+void WalletManagmentScreen(DynamicArray <Wallet> &wallets){
+    const int num_Wallet = wallets.getSize();
     const int cols = 61;
     drawLine(cols, 0, 1); // -------
     
@@ -167,7 +169,7 @@ void WalletManagmentScreen(const WalletVal Wallet[], const int num_Wallet){
     drawLine(cols, 6, 7); // -------
     
     int money = 0;
-    for (int i = 0; i < num_Wallet; i++) money += Wallet[i].money;
+    for (int i = 0; i < num_Wallet; i++) money += wallets.getData(i).balance;
     drawRow(cols, "TOTAL BALANCE:", formatMoney(money) + " ", Color::RESET, Color::B_GREEN);
     drawRow(cols, "Wallets:", std::to_string(num_Wallet) + " ", Color::RESET, Color::RESET);
     
@@ -175,7 +177,7 @@ void WalletManagmentScreen(const WalletVal Wallet[], const int num_Wallet){
 
     drawRow_Center(cols, "WALLET BALANCES", Color::BLUE + Color::BOLD);
     
-    Wallet_Board(Wallet, num_Wallet, cols);
+    Wallet_Board(wallets, cols);
 
     drawLine(cols, 6, 7, 1); // -------
 
